@@ -598,3 +598,17 @@ footer.foot{background:var(--rust);color:#FBF7EC;border-top:0}
 @media(max-width:600px){.folders{padding-top:52px}}
 /* no long-press save menu or image dragging */
 img,canvas{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+
+/* phone hero: film strip rolling left to right (frames are 144px, holes 24px, so the loop has no seam) */
+.hero-film{display:none}
+@media(max-width:600px){
+.hello#home .row .pill.me{display:none}
+.hero-film{display:block;position:relative;flex:0 0 112vw;height:196px;margin:20px -12vw 22px;overflow:hidden;transform:rotate(-4deg);box-shadow:0 10px 20px #2e211b33}
+.hero-film .track{position:absolute;left:0;top:0;display:flex;width:1440px;height:196px;padding:22px 0;box-sizing:border-box;background:var(--brown);animation:film 24s linear infinite}
+.hero-film .track::before,.hero-film .track::after{content:"";position:absolute;left:0;right:0;height:10px;background:repeating-linear-gradient(90deg,#0000 0 7px,var(--cream) 7px 17px,#0000 17px 24px)}
+.hero-film .track::before{top:6px}
+.hero-film .track::after{bottom:6px}
+.hero-film img{flex:0 0 136px;width:136px;height:100%;margin:0 4px;object-fit:cover;border-radius:4px}
+}
+@keyframes film{from{transform:translateX(-720px)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.hero-film .track{animation:none}}
