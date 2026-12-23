@@ -596,3 +596,5 @@ footer.foot{background:var(--rust);color:#FBF7EC;border-top:0}
 /* touch screens keep :hover after a tap, which lifted the first card and cut its tab */
 @media(hover:none){.folders .folder:hover{translate:none}}
 @media(max-width:600px){.folders{padding-top:52px}}
+/* no long-press save menu or image dragging */
+img,canvas{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}

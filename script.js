@@ -296,3 +296,15 @@ document.querySelectorAll('.lanyard').forEach(badge => {
   });
   form.querySelector('.again').addEventListener('click', () => { show(false); inputs[0].focus(); });
 })();
+
+// Deterrent only: no right-click menu, image dragging or inspect/save shortcuts
+(() => {
+  const typing = e => e.target.closest?.('input, textarea');
+  addEventListener('contextmenu', e => typing(e) || e.preventDefault(), true);
+  addEventListener('dragstart', e => e.target.closest?.('img, canvas, a') && e.preventDefault(), true);
+  addEventListener('copy', e => typing(e) || e.target.closest?.('a') || getSelection().toString() || e.preventDefault(), true);
+  addEventListener('keydown', e => {
+    const k = e.key.toLowerCase(), mod = e.ctrlKey || e.metaKey;
+    if (k === 'f12' || (mod && (k === 's' || k === 'u')) || (mod && (e.shiftKey || e.altKey) && ['i', 'j', 'c'].includes(k))) e.preventDefault();
+  }, true);
+})();
