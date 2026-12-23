@@ -598,3 +598,8 @@ footer.foot{background:var(--rust);color:#FBF7EC;border-top:0}
 @media(max-width:600px){.folders{padding-top:52px}}
 /* no long-press save menu or image dragging */
 img,canvas{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+/* phone hero photo: tall arch so head and shoulders both show */
+@media(max-width:600px){
+.hello#home .row .pill.me{flex:0 0 min(250px,72%);width:min(250px,72%);height:310px;border-radius:999px;margin:12px auto}
+.hello#home .row .pill.me img{object-position:50% 20%}
+}
