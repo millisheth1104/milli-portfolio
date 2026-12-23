@@ -529,3 +529,71 @@ footer.foot{background:var(--rust);color:#FBF7EC;border-top:0}
 .touch .ticket .stub button{padding:30px 13px;font-size:15px}
 @media(max-width:600px){.touch .ticket{grid-template-columns:1fr}.touch .ticket .main{padding:28px 24px}.touch .ticket .stub button{padding:14px 34px}}
 @media(max-width:900px){.touch{grid-template-columns:minmax(0,1fr)}}
+/* ===== phone layout ===== */
+@media(max-width:600px){
+/* nav: bigger tap targets */
+.nav nav a{height:36px;font-size:15px}
+/* hero */
+.hello#home{padding:122px 16px 8px}
+.hello#home h1{font-size:clamp(40px,12.4vw,58px);line-height:1.16}
+.hello#home .row{flex-wrap:wrap;justify-content:center;column-gap:.18em}
+.hello#home .pill.me{flex-basis:100%;width:auto;height:150px;margin:10px 8px}
+.hello#home .row:nth-child(2) em{flex-basis:100%;text-align:center}
+.hello#home .pill.one{display:none}
+/* no big blank bands between sections */
+.projects .head{top:0;padding-top:34px}
+.reel>section,.reel>section:first-of-type{padding:22px 10px}
+#touch.touch{padding:36px 14px 40px}
+.panel{padding:22px 16px}
+.panel h2{margin-bottom:18px}
+/* toolkit: open cards, every skill visible */
+.stacks{gap:12px}
+.stack-folder{display:flex;flex-wrap:wrap;gap:8px;width:100%;height:auto;padding:16px;background:var(--f);border-radius:18px;box-shadow:var(--lift);cursor:default}
+.stack-folder .front{order:-1;position:static;display:flex;flex-direction:column;width:100%;height:auto;margin:0 0 4px;padding:0;transform:none;filter:none}
+.stack-folder .front svg{display:none}
+.stack-folder .front b,.stack-folder .front small{position:static;margin:0}
+.stack-folder .front b{font:400 28px/1.1 var(--serif)}
+.stack-folder[style*="#C06225"]{color:#FBF7EC}
+.stack-folder .chip,.stack-folder[aria-expanded] .chip{position:static;translate:none;rotate:none;transform:none;opacity:1;background:#FBF7EC;color:var(--brown)}
+/* services: two by two */
+.services{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.services li{min-height:150px;padding:16px 14px;gap:12px}
+.services h3{font-size:25px;line-height:1.05}
+.services li p{font-size:13px}
+#services h2{margin-bottom:18px}
+/* experience */
+#experience #education{margin-top:28px}
+/* ticket */
+.touch{gap:20px}
+.touch .touch-intro h2{margin-bottom:10px}
+.touch-intro p{margin-bottom:8px}
+.touch .ticket .main{padding:22px 20px 14px}
+.touch .ticket .t-title{font-size:30px;margin-bottom:6px}
+.touch .ticket label{margin-top:2px}
+.touch .ticket input{padding:8px 0 6px}
+.touch .ticket .stub{flex-direction:row;justify-content:space-between;padding:14px 20px}
+}
+@media(max-width:600px){
+.hello#home .row{display:flex;align-items:center;white-space:normal}
+.hello#home .pill.me{flex:0 0 calc(100% - 24px);width:calc(100% - 24px);max-width:320px}
+.hello#home .pill.me img{width:100%;height:100%;object-fit:cover}
+}
+/* phone project cards: same arrangement as desktop, no preview images */
+@media(max-width:600px){
+.folders .folder{--h:86px;padding-inline:calc(16px + 3%)}
+.folders .folder img{display:none}
+.folders .folder .line{max-width:none;flex-wrap:nowrap;gap:4px;font-size:12px}
+.folders .folder .line i{padding:4px 7px;white-space:nowrap}
+.folders .folder .line b{margin-left:4px;white-space:nowrap}
+.folders .folder h3{font-size:12vw;margin-top:10px}
+.folders{clip-path:polygon(0 0,100% 0,100% calc(100% - 2.5vw),0 100%)}
+.folders .folder:last-child{height:calc(var(--h) + 6px);margin-bottom:0}
+}
+@media(max-width:600px){
+.folders .folder{--h:102px;padding-top:12px}
+.folders .folder .line{margin-top:0;min-height:0}
+.folders .folder h3{font-size:12vw;margin-top:8px}
+}
+@media(max-width:600px){.folders .folder:last-child{height:calc(var(--h) - 2px)}}
+@media(max-width:600px){.folders{padding-top:38px}}
+@media(max-width:600px){.folders .folder:last-child{height:calc(var(--h) - 18px)}}
