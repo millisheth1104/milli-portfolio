@@ -266,20 +266,23 @@ document.querySelectorAll('.lanyard').forEach(badge => {
     const [name, email, need] = inputs.map(i => i.value.trim());
     button.disabled = true;
     button.textContent = 'Sending...';
-    let sent = false;
+    let sent = false, slow = false;
     try {
-      const res = await fetch('https://formsubmit.co/ajax/' + TO, {
+      const post = fetch('https://formsubmit.co/ajax/' + TO, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ name, email, message: need, _subject: 'Project enquiry from ' + name, _honey: form.elements._honey.value }),
-        signal: AbortSignal.timeout(45000)
+        keepalive: true
       });
-      sent = res.ok && String((await res.json()).success) === 'true';
+      // FormSubmit often delivers but confirms late: stop waiting after 15s, let the request finish
+      const res = await Promise.race([post, new Promise(r => setTimeout(r, 15000))]);
+      slow = !res;
+      sent = slow || res.ok && String((await res.json()).success) === 'true';
     } catch (err) { /* offline or blocked: the fallback link below covers it */ }
     const title = thanks.querySelector('.t-title'), alt = thanks.querySelector('.t-alt');
-    title.textContent = sent ? 'Ticket sent.' : 'That did not send.';
-    thanks.querySelector('.t-msg').textContent = sent ? 'Thank you, I will reply by email.' : 'Please send it from your email app instead.';
-    alt.hidden = sent;
+    title.textContent = slow ? 'Ticket on its way.' : sent ? 'Ticket sent.' : 'That did not send.';
+    thanks.querySelector('.t-msg').textContent = slow ? 'The confirmation is running late. If you do not hear from me in two days, please email me.' : sent ? 'Thank you, I will reply by email.' : 'Please send it from your email app instead.';
+    alt.hidden = sent && !slow;
     alt.firstElementChild.href = 'mailto:' + TO + '?subject=' + encodeURIComponent('Project enquiry from ' + name) +
       '&body=' + encodeURIComponent(need + '\n\n' + name + '\n' + email);
     thanks.querySelector('.again').textContent = sent ? 'Write another' : 'Try again';
