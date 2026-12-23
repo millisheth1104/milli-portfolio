@@ -272,7 +272,7 @@ document.querySelectorAll('.lanyard').forEach(badge => {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ name, email, message: need, _subject: 'Project enquiry from ' + name, _honey: form.elements._honey.value }),
-        signal: AbortSignal.timeout(12000)
+        signal: AbortSignal.timeout(45000)
       });
       sent = res.ok && String((await res.json()).success) === 'true';
     } catch (err) { /* offline or blocked: the fallback link below covers it */ }
