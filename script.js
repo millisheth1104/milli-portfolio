@@ -113,6 +113,12 @@ const motionOK = matchMedia('(prefers-reduced-motion:no-preference)').matches;
   lay();
   document.fonts.ready.then(lay);
   addEventListener('resize', lay);
+  // touch screens have no hover: skills pop out as each folder scrolls into view
+  if (!hover.matches) {
+    const pop = new IntersectionObserver(seen => seen.forEach(e => open(e.target, e.isIntersecting)),
+      { rootMargin: '0px 0px -18% 0px', threshold: .7 });
+    folders.forEach(f => pop.observe(f));
+  }
 })();
 
 // ID pass: hangs on its strap, drag to swing and throw, click or Enter to flip

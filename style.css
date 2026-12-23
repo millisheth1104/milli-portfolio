@@ -546,15 +546,8 @@ footer.foot{background:var(--rust);color:#FBF7EC;border-top:0}
 #touch.touch{padding:36px 14px 40px}
 .panel{padding:22px 16px}
 .panel h2{margin-bottom:18px}
-/* toolkit: open cards, every skill visible */
-.stacks{gap:12px}
-.stack-folder{display:flex;flex-wrap:wrap;gap:8px;width:100%;height:auto;padding:16px;background:var(--f);border-radius:18px;box-shadow:var(--lift);cursor:default}
-.stack-folder .front{order:-1;position:static;display:flex;flex-direction:column;width:100%;height:auto;margin:0 0 4px;padding:0;transform:none;filter:none}
-.stack-folder .front svg{display:none}
-.stack-folder .front b,.stack-folder .front small{position:static;margin:0}
-.stack-folder .front b{font:400 28px/1.1 var(--serif)}
-.stack-folder[style*="#C06225"]{color:#FBF7EC}
-.stack-folder .chip,.stack-folder[aria-expanded] .chip{position:static;translate:none;rotate:none;transform:none;opacity:1;background:#FBF7EC;color:var(--brown)}
+/* toolkit: keep the folders, tighter */
+.stacks{gap:4px}
 /* services: two by two */
 .services{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .services li{min-height:150px;padding:16px 14px;gap:12px}
