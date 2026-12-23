@@ -593,3 +593,6 @@ footer.foot{background:var(--rust);color:#FBF7EC;border-top:0}
 /* card photo: fixed square, so iPhone Safari cannot stretch it (an old .face img rule set height:100%) */
 .face.front-face img.photo{height:auto;aspect-ratio:1;object-fit:cover}
 @media(max-width:600px){.face.front-face img.photo{width:140px;height:140px;flex:none}}
+/* touch screens keep :hover after a tap, which lifted the first card and cut its tab */
+@media(hover:none){.folders .folder:hover{translate:none}}
+@media(max-width:600px){.folders{padding-top:52px}}
